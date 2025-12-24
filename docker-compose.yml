@@ -1,0 +1,23 @@
+# Docker Compose for TBMH-VDF
+version: '3.8'
+
+services:
+  tbmh-vdf:
+    build: .
+    container_name: tbmh-vdf
+    volumes:
+      # Mount source code for development
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Keep container running for interactive use
+    tty: true
+    stdin_open: true
+
+  # Run tests
+  test:
+    build: .
+    container_name: tbmh-vdf-test
+    command: python -m pytest tests/ -v
+    volumes:
+      - .:/app
